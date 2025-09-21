@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Todo Bot - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1976D2',
+                        secondary: '#424242',
+                        success: '#4CAF50',
+                        warning: '#FF9800',
+                        error: '#F44336',
+                        surface: '#FFFFFF',
+                        background: '#F5F7FA'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-background font-inter">
+    <!-- @COMPONENT: MainLayout -->
+    <div class="min-h-screen flex">
+        
+        <!-- @COMPONENT: Sidebar -->
+        <div class="w-64 bg-surface shadow-lg">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fab fa-whatsapp text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-semibold text-gray-900">TodoBot</h1>
+                        <p class="text-sm text-gray-500">Admin Dashboard</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="mt-6">
+                <div class="px-6 py-2">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Main</p>
+                </div>
+                <div class="space-y-1 px-3">
+                    <a href="#" class="bg-blue-50 text-primary flex items-center px-3 py-2 rounded-lg text-sm font-medium">
+                        <i class="fas fa-chart-bar mr-3"></i>
+                        Dashboard
+                    </a>
+                    <a href="#" class="text-gray-700 hover:bg-gray-50 flex items-center px-3 py-2 rounded-lg text-sm font-medium">
+                        <i class="fas fa-users mr-3"></i>
+                        Employees
+                    </a>
+                    <a href="#" class="text-gray-700 hover:bg-gray-50 flex items-center px-3 py-2 rounded-lg text-sm font-medium">
+                        <i class="fas fa-tasks mr-3"></i>
+                        Tasks
+                    </a>
+                    <a href="#" class="text-gray-700 hover:bg-gray-50 flex items-center px-3 py-2 rounded-lg text-sm font-medium">
+                        <i class="fas fa-file-alt mr-3"></i>
+                        Reports
+                    </a>
+                    <a href="#" class="text-gray-700 hover:bg-gray-50 flex items-center px-3 py-2 rounded-lg text-sm font-medium">
+                        <i class="fas fa-comments mr-3"></i>
+                        Bot Chat
+                    </a>
+                </div>
+                
+                <div class="px-6 py-2 mt-6">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Settings</p>
+                </div>
+                <div class="space-y-1 px-3">
+                    <a href="#" class="text-gray-700 hover:bg-gray-50 flex items-center px-3 py-2 rounded-lg text-sm font-medium">
+                        <i class="fas fa-robot mr-3"></i>
+                        Bot Config
+                    </a>
+                    <a href="#" class="text-gray-700 hover:bg-gray-50 flex items-center px-3 py-2 rounded-lg text-sm font-medium">
+                        <i class="fas fa-cog mr-3"></i>
+                        Settings
+                    </a>
+                </div>
+            </nav>
+        </div>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent -->
+        <div class="flex-1 flex flex-col">
+            
+            <!-- @COMPONENT: TopNavigation -->
+            <header class="bg-surface border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-semibold text-gray-900">Dashboard Overview</h1>
+                        <p class="text-sm text-gray-500 mt-1">Monitor your team's productivity and bot performance</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-download mr-2"></i>
+                            Export Report
+                        </button>
+                        <div class="relative">
+                            <button class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-bell text-gray-600"></i>
+                            </button>
+                            <span class="absolute -top-1 -right-1 w-3 h-3 bg-error rounded-full text-xs"></span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <img class="w-8 h-8 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Admin Profile" data-mock="true">
+                            <span class="text-sm font-medium text-gray-700" data-bind="admin.name">John Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: TopNavigation -->
+
+            <!-- @COMPONENT: DashboardContent -->
+            <main class="flex-1 p-6 overflow-y-auto">
+                
+                <!-- @COMPONENT: MetricsCards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-surface rounded-lg p-6 shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Active Employees</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-1" data-bind="metrics.activeEmployees">24</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-primary text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center mt-4">
+                            <span class="text-success text-sm font-medium">+8%</span>
+                            <span class="text-gray-500 text-sm ml-2">from last week</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-lg p-6 shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Tasks Today</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-1" data-bind="metrics.tasksToday">156</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-tasks text-success text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center mt-4">
+                            <span class="text-success text-sm font-medium">+12%</span>
+                            <span class="text-gray-500 text-sm ml-2">from yesterday</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-lg p-6 shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Completion Rate</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-1" data-bind="metrics.completionRate">87%</p>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-chart-line text-warning text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center mt-4">
+                            <span class="text-success text-sm font-medium">+3%</span>
+                            <span class="text-gray-500 text-sm ml-2">from last week</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-lg p-6 shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Avg Hours/Day</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-1" data-bind="metrics.avgHours">7.2</p>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clock text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center mt-4">
+                            <span class="text-error text-sm font-medium">-2%</span>
+                            <span class="text-gray-500 text-sm ml-2">from last week</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: MetricsCards -->
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- @COMPONENT: RecentActivity -->
+                    <div class="lg:col-span-2 bg-surface rounded-lg shadow-sm border border-gray-100">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-lg font-semibold text-gray-900">Recent Employee Activity</h2>
+                                <select class="text-sm border border-gray-300 rounded-md px-3 py-1">
+                                    <option>Today</option>
+                                    <option>This Week</option>
+                                    <option>This Month</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <!-- @MAP: recentActivities.map(activity => ( -->
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg">
+                                    <img class="w-10 h-10 rounded-full" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Employee" data-mock="true">
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between">
+                                            <h4 class="text-sm font-medium text-gray-900" data-bind="employee.name">Sarah Johnson</h4>
+                                            <span class="text-xs text-gray-500" data-bind="activity.time">2 mins ago</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mt-1" data-bind="activity.message">Completed "Database backup task" - 3.5 hours logged</p>
+                                        <div class="flex items-center mt-2 space-x-2">
+                                            <span class="px-2 py-1 bg-success text-white text-xs rounded-full">Completed</span>
+                                            <span class="text-xs text-gray-500">Marketing Team</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg">
+                                    <img class="w-10 h-10 rounded-full" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Employee" data-mock="true">
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between">
+                                            <h4 class="text-sm font-medium text-gray-900" data-bind="employee.name">Mike Chen</h4>
+                                            <span class="text-xs text-gray-500" data-bind="activity.time">15 mins ago</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mt-1" data-bind="activity.message">Added new task: "Client presentation preparation"</p>
+                                        <div class="flex items-center mt-2 space-x-2">
+                                            <span class="px-2 py-1 bg-primary text-white text-xs rounded-full">In Progress</span>
+                                            <span class="text-xs text-gray-500">Development Team</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg">
+                                    <img class="w-10 h-10 rounded-full" src="https://pixabay.com/get/g40a606519b3cc662dec4338b2d4989e02d6bc0c0d1bdd90c3efc2cef8737f848de94fcde7bf6d953fd6771e4e9e4aba43919fb7e058a3477d047a975e3f89285_1280.jpg" alt="Employee" data-mock="true">
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between">
+                                            <h4 class="text-sm font-medium text-gray-900" data-bind="employee.name">Emma Davis</h4>
+                                            <span class="text-xs text-gray-500" data-bind="activity.time">1 hour ago</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mt-1" data-bind="activity.message">Reported 8 hours for "UI redesign project"</p>
+                                        <div class="flex items-center mt-2 space-x-2">
+                                            <span class="px-2 py-1 bg-warning text-white text-xs rounded-full">Pending Review</span>
+                                            <span class="text-xs text-gray-500">Design Team</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: RecentActivity -->
+
+                    <!-- @COMPONENT: QuickActions -->
+                    <div class="space-y-6">
+                        <div class="bg-surface rounded-lg shadow-sm border border-gray-100 p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+                            <div class="space-y-3">
+                                <button class="w-full bg-primary text-white px-4 py-3 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors text-left flex items-center">
+                                    <i class="fas fa-plus-circle mr-3"></i>
+                                    Send Custom Message
+                                </button>
+                                <button class="w-full bg-gray-100 text-gray-700 px-4 py-3 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors text-left flex items-center">
+                                    <i class="fas fa-file-download mr-3"></i>
+                                    Generate Report
+                                </button>
+                                <button class="w-full bg-gray-100 text-gray-700 px-4 py-3 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors text-left flex items-center">
+                                    <i class="fas fa-user-plus mr-3"></i>
+                                    Add Employee
+                                </button>
+                                <button class="w-full bg-gray-100 text-gray-700 px-4 py-3 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors text-left flex items-center">
+                                    <i class="fas fa-cog mr-3"></i>
+                                    Bot Settings
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- @COMPONENT: TeamOverview -->
+                        <div class="bg-surface rounded-lg shadow-sm border border-gray-100 p-6">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Team Overview</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-3 h-3 bg-success rounded-full"></div>
+                                        <span class="text-sm text-gray-700">Online (18)</span>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900">75%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-3 h-3 bg-warning rounded-full"></div>
+                                        <span class="text-sm text-gray-700">Away (4)</span>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900">17%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-3 h-3 bg-gray-400 rounded-full"></div>
+                                        <span class="text-sm text-gray-700">Offline (2)</span>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900">8%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 pt-4 border-t border-gray-200">
+                                <h4 class="text-sm font-medium text-gray-900 mb-3">Top Performers Today</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-2">
+                                            <img class="w-6 h-6 rounded-full" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Top Performer" data-mock="true">
+                                            <span class="text-sm text-gray-700">Sarah J.</span>
+                                        </div>
+                                        <span class="text-sm font-medium text-gray-900">8 tasks</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-2">
+                                            <img class="w-6 h-6 rounded-full" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Top Performer" data-mock="true">
+                                            <span class="text-sm text-gray-700">Mike C.</span>
+                                        </div>
+                                        <span class="text-sm font-medium text-gray-900">7 tasks</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-2">
+                                            <img class="w-6 h-6 rounded-full" src="https://pixabay.com/get/g40a606519b3cc662dec4338b2d4989e02d6bc0c0d1bdd90c3efc2cef8737f848de94fcde7bf6d953fd6771e4e9e4aba43919fb7e058a3477d047a975e3f89285_1280.jpg" alt="Top Performer" data-mock="true">
+                                            <span class="text-sm text-gray-700">Emma D.</span>
+                                        </div>
+                                        <span class="text-sm font-medium text-gray-900">6 tasks</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_COMPONENT: TeamOverview -->
+                    </div>
+                    <!-- @END_COMPONENT: QuickActions -->
+                </div>
+
+                <!-- @COMPONENT: BotChatPreview -->
+                <div class="mt-8 bg-surface rounded-lg shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-semibold text-gray-900">Bot Conversation Preview</h2>
+                            <div class="flex items-center space-x-2">
+                                <span class="w-2 h-2 bg-success rounded-full"></span>
+                                <span class="text-sm text-gray-600">Bot Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="max-w-md mx-auto bg-gray-100 rounded-lg p-4">
+                            <div class="space-y-4">
+                                <!-- Bot Message -->
+                                <div class="flex items-start space-x-2">
+                                    <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-robot text-white text-sm"></i>
+                                    </div>
+                                    <div class="bg-white rounded-lg px-3 py-2 max-w-xs">
+                                        <p class="text-sm text-gray-800">Good morning! 🌅 Ready to start your day? Please share your top 3 tasks for today.</p>
+                                        <span class="text-xs text-gray-500 mt-1">9:00 AM</span>
+                                    </div>
+                                </div>
+
+                                <!-- User Message -->
+                                <div class="flex items-start space-x-2 justify-end">
+                                    <div class="bg-primary text-white rounded-lg px-3 py-2 max-w-xs">
+                                        <p class="text-sm">1. Complete quarterly report
+2. Client meeting at 2 PM  
+3. Code review for new feature</p>
+                                        <span class="text-xs text-blue-200 mt-1">9:05 AM</span>
+                                    </div>
+                                    <img class="w-8 h-8 rounded-full flex-shrink-0" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Employee" data-mock="true">
+                                </div>
+
+                                <!-- Bot Response -->
+                                <div class="flex items-start space-x-2">
+                                    <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-robot text-white text-sm"></i>
+                                    </div>
+                                    <div class="bg-white rounded-lg px-3 py-2 max-w-xs">
+                                        <p class="text-sm text-gray-800">Perfect! I've recorded your tasks. I'll check in with you this evening to see how many hours you spent on each. Have a productive day! 🚀</p>
+                                        <span class="text-xs text-gray-500 mt-1">9:06 AM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: BotChatPreview -->
+
+            </main>
+            <!-- @END_COMPONENT: DashboardContent -->
+
+        </div>
+        <!-- @END_COMPONENT: MainContent -->
+
+    </div>
+    <!-- @END_COMPONENT: MainLayout -->
+
+    <!-- @COMPONENT: ReportModal -->
+    <div id="reportModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg max-w-2xl w-full mx-4 max-h-screen overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-gray-900">Generate Report</h3>
+                    <button onclick="closeModal('reportModal')" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Report Type</label>
+                        <select class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                            <option>Daily Summary</option>
+                            <option>Weekly Report</option>
+                            <option>Monthly Overview</option>
+                            <option>Custom Date Range</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Date Range</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="date" class="border border-gray-300 rounded-lg px-3 py-2">
+                            <input type="date" class="border border-gray-300 rounded-lg px-3 py-2">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Include</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-gray-300" checked>
+                                <span class="ml-2 text-sm text-gray-700">Task completion rates</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-gray-300" checked>
+                                <span class="ml-2 text-sm text-gray-700">Hours worked</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-gray-300">
+                                <span class="ml-2 text-sm text-gray-700">Employee productivity scores</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-gray-300">
+                                <span class="ml-2 text-sm text-gray-700">Bot interaction logs</span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex justify-end space-x-3">
+                <button onclick="closeModal('reportModal')" class="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">Cancel</button>
+                <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-blue-700 transition-colors">Generate Report</button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ReportModal -->
+
+    <script>
+        // Simple modal functionality
+        (function() {
+            function openModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            }
+
+            function closeModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            }
+
+            // Make functions globally available
+            window.openModal = openModal;
+            window.closeModal = closeModal;
+
+            // Add click handlers for buttons that should open modals
+            document.addEventListener('DOMContentLoaded', function() {
+                // Export Report button
+                const exportBtn = document.querySelector('button:has(.fa-download)');
+                if (exportBtn) {
+                    exportBtn.addEventListener('click', () => openModal('reportModal'));
+                }
+
+                // Generate Report quick action
+                const generateReportBtn = document.querySelector('button:has(.fa-file-download)');
+                if (generateReportBtn) {
+                    generateReportBtn.addEventListener('click', () => openModal('reportModal'));
+                }
+
+                // Close modal on backdrop click
+                document.getElementById('reportModal')?.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal('reportModal');
+                    }
+                });
+            });
+
+            // TODO: Implement real-time updates for metrics and employee status
+            // TODO: Add WebSocket connection for live bot conversation monitoring
+            // TODO: Implement actual report generation and download functionality
+            // TODO: Add form validation and error handling
+            // TODO: Connect to WhatsApp Business API for real bot integration
+        })();
+    </script>
+</body>
+</html>
